@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-e-testar:
+    name: Validar dataset e rodar testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: JSON válido em data/, schema/ e examples/
+        run: |
+          for f in data/*.json schema/*.json examples/*.json package.json; do
+            python3 -m json.tool "$f" > /dev/null && echo "ok $f"
+          done
+
+      - name: Derivados atualizados (build-derived não muda nada)
+        run: |
+          python3 scripts/build-derived.py
+          git diff --exit-code -- data index.html
+
+      - name: Validar dataset (schema + regras + derivados)
+        run: python3 scripts/validate.py
+
+      - name: Testes Python
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Testes Node (API JS + MCP)
+        run: node --test tests/api.test.mjs tests/mcp.test.mjs
+
+      - name: Exemplo de uso roda
+        run: node examples/uso.mjs
