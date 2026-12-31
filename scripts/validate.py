@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Validador do dataset concursos-br-data (Python stdlib, sem rede).
 
@@ -154,6 +155,23 @@ def validar_editais(editais):
     for e in editais:
         validar_edital(e, erros)
     return erros
+
+
+def avisos_antigos(editais, hoje=None):
+    hoje = hoje or date.today()
+    avisos = []
+    for e in editais:
+        insc = e.get("inscricoes") if isinstance(e, dict) else None
+        if not isinstance(insc, dict):
+            continue
+        try:
+            fim = date.fromisoformat(insc.get("fim"))
+        except (TypeError, ValueError):
+            continue
+        dias = (hoje - fim).days
+        if dias > 90:
+            avisos.append(f"{e.get('id', '<sem id>')}: inscrições encerradas há {dias} dias, revisar")
+    return avisos
 
 
 def validar_derivados(editais, bancas, cargos, indice):
