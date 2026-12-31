@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Validador do dataset concursos-br-data (Python stdlib, sem rede).
 
@@ -224,6 +223,11 @@ def main(argv):
         except FileNotFoundError as exc:
             erros.append(f"arquivo derivado faltando: {exc.filename}; "
                          "rode: python3 scripts/build-derived.py")
+    avisos = avisos_antigos(editais) if isinstance(editais, list) else []
+    if avisos:
+        print(f"AVISO: {len(avisos)} edital(is) antigo(s) para revisar:")
+        for aviso in avisos:
+            print(f"  - {aviso}")
     if erros:
         print(f"FALHOU com {len(erros)} erro(s):")
         for erro in erros:
