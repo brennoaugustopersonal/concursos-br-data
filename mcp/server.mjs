@@ -13,7 +13,7 @@
  * Docs e exemplo de configuração de cliente: mcp/README.md
  *
  * Limites honestos deste stub: somente leitura, dataset local em memória,
- * sem autenticação, sem resources/prompts e sem paginação. É um ponto de
+ * sem autenticação e sem resources/prompts. É um ponto de
  * partida documentado, não um serviço hospedado.
  */
 import { readFileSync } from "node:fs";
@@ -41,7 +41,7 @@ const TOOLS = [
   },
   {
     name: "filtrar_editais",
-    description: "Filtra editais por uf, esfera, status, banca (substring), orgaoSigla, escolaridade, salarioMinimo, vagasMinimas e janela de data_prova (provaDe/provaAte, ISO). Campos null no dataset não casam.",
+    description: "Filtra editais por uf, esfera, status, banca (substring), orgaoSigla, escolaridade, salarioMinimo, vagasMinimas e janela de data_prova (provaDe/provaAte, ISO). Retorna editais, total, limit e offset. Campos null no dataset não casam.",
     inputSchema: {
       type: "object",
       properties: {
@@ -50,6 +50,8 @@ const TOOLS = [
         orgaoSigla: { type: "string" }, escolaridade: { type: "string" },
         salarioMinimo: { type: "number" }, vagasMinimas: { type: "number" },
         provaDe: { type: "string" }, provaAte: { type: "string" },
+        limit: { type: "integer", minimum: 1, maximum: 100, default: 20 },
+        offset: { type: "integer", minimum: 0, default: 0 },
       },
     },
   },
@@ -95,10 +97,26 @@ const TOOLS = [
   },
 ];
 
+function filtrarPagina(args) {
+  const { limit = 20, offset = 0, ...criterios } = args;
+  if (!Number.isSafeInteger(limit) || limit < 1 ||
+      !Number.isSafeInteger(offset) || offset < 0) {
+    throw new Error("limit deve ser inteiro positivo e offset inteiro não negativo");
+  }
+  const tamanho = Math.min(limit, 100);
+  const resultados = filtrar(EDITAIS, criterios);
+  return {
+    editais: resultados.slice(offset, offset + tamanho),
+    total: resultados.length,
+    limit: tamanho,
+    offset,
+  };
+}
+
 function chamarTool(nome, args = {}) {
   switch (nome) {
     case "buscar_editais": return buscar(EDITAIS, args.termo ?? "");
-    case "filtrar_editais": return filtrar(EDITAIS, args);
+    case "filtrar_editais": return filtrarPagina(args);
     case "obter_edital": {
       const edital = porId(EDITAIS, args.id);
       if (!edital) throw new Error(`edital não encontrado: ${args.id}`);
