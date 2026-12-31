@@ -1,0 +1,17 @@
+{
+  "dataset": "concursos-br-data",
+  "versao": "0.1.0",
+  "atualizado_em": "2026-12-30",
+  "total_editais": 4,
+  "total_bancas": 2,
+  "total_cargos": 2,
+  "arquivos": [
+    "data/editais.json",
+    "data/bancas.json",
+    "data/cargos.json",
+    "schema/edital.schema.json",
+    "schema/banca.schema.json",
+    "schema/cargo.schema.json"
+  ],
+  "regra": "Campo incerto é null com explicação em notas; toda ficha aponta para fonte oficial. Confira sempre o edital na origem."
+}

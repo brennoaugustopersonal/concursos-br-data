@@ -1,0 +1,18 @@
+[
+  {
+    "cargo": "Guarda Municipal",
+    "orgao_sigla": "GMI",
+    "escolaridade": "ensino médio",
+    "editais": [
+      "gmi-imperatriz-2026-guarda-municipal"
+    ]
+  },
+  {
+    "cargo": "Oficial Investigador de Polícia Civil",
+    "orgao_sigla": "PC-TO",
+    "escolaridade": "nível superior (qualquer área)",
+    "editais": [
+      "pc-to-2026-oficial-investigador"
+    ]
+  }
+]
