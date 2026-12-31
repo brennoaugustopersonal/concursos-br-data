@@ -1,0 +1,32 @@
+name: Correção de ficha
+description: Corrigir dado errado, retificação ou fonte fora do ar
+title: "[correção] id-da-ficha — o que mudou"
+labels: ["dados", "correcao"]
+body:
+  - type: input
+    id: ficha
+    attributes:
+      label: Id da ficha
+      placeholder: "Ex.: gmi-imperatriz-2026-guarda-municipal"
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado ou mudou?
+      description: Campo, valor atual no dataset e valor correto.
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte oficial da correção (órgão/banca/retificação)
+      placeholder: "https://…"
+    validations:
+      required: true
+  - type: input
+    id: acessado-em
+    attributes:
+      label: Data em que você conferiu (AAAA-MM-DD)
+    validations:
+      required: true

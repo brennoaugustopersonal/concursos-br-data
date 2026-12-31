@@ -1,0 +1,30 @@
+name: Bug ou melhoria (código/docs)
+description: Problema ou ideia para API JS, MCP, explorador, validador ou docs
+title: "[código] resumo curto"
+labels: ["codigo"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - API JS (src/)
+        - Servidor MCP (mcp/)
+        - Explorador web (index.html)
+        - Validador/derivados (scripts/)
+        - Testes/CI
+        - Documentação
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: O que acontece, o que você esperava e como reproduzir (comando/entrada mínima).
+    validations:
+      required: true
+  - type: textarea
+    id: ambiente
+    attributes:
+      label: Ambiente (se for bug)
+      description: "Versões de Node/Python e sistema operacional."

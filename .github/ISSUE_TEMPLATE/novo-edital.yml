@@ -1,0 +1,41 @@
+name: Novo edital
+description: Sugerir um edital para entrar no dataset (exige fonte oficial)
+title: "[edital] ÓRGÃO — Cargo"
+labels: ["dados", "novo-edital"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Só entra ficha com **link oficial do órgão ou da banca**. Blog de
+        curso/notícia serve para descobrir, não como fonte. Campo que você
+        não souber: deixe em branco (vira `null` + nota, nunca chute).
+  - type: input
+    id: orgao-cargo
+    attributes:
+      label: Órgão e cargo
+      placeholder: "Ex.: PC-TO — Oficial Investigador"
+    validations:
+      required: true
+  - type: input
+    id: link-oficial
+    attributes:
+      label: Link oficial (órgão ou banca)
+      placeholder: "https://…"
+    validations:
+      required: true
+  - type: input
+    id: banca
+    attributes:
+      label: Banca organizadora (se já definida)
+  - type: textarea
+    id: dados
+    attributes:
+      label: Dados que você conferiu na fonte
+      description: Vagas, salário, taxa, inscrições, data da prova, escolaridade — só o que a fonte diz.
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: Conferi os dados na página oficial indicada acima
+          required: true
