@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   normalizar, buscar, filtrar, porId, listarBancas, listarCargos,
-  proximasProvas, inscricoesAbertasEm, estatisticas,
+  proximasProvas, inscricoesAbertasEm, inscricoesEncerrandoEm, estatisticas,
 } from "../src/index.js";
 
 const editais = JSON.parse(
@@ -78,6 +78,23 @@ test("inscricoesAbertasEm usa a janela início–fim", () => {
     inscricoesAbertasEm(editais, "2027-02-15").map((e) => e.orgao_sigla),
     ["GMI"]);
   assert.equal(inscricoesAbertasEm(editais, "2026-12-30").length, 0);
+});
+
+test("inscricoesEncerrandoEm inclui os extremos, ordena e ignora null", () => {
+  const ficha = (id, fim) => ({ id, inscricoes: { inicio: null, fim } });
+  const fichas = [
+    ficha("oito-dias", "2027-01-05"), ficha("sete-dias", "2027-01-04"),
+    ficha("ontem", "2026-12-27"), ficha("hoje", "2026-12-28"),
+    ficha("sem-data", null), { id: "sem-inscricoes" },
+  ];
+  const antes = JSON.stringify(fichas);
+  const ids = (...args) => inscricoesEncerrandoEm(fichas, ...args).map((e) => e.id);
+  assert.deepEqual(ids(7, "2026-12-28"), ["hoje", "sete-dias"]);
+  assert.deepEqual(ids(undefined, "2026-12-28"), ["hoje", "sete-dias"]);
+  assert.deepEqual(ids(0, "2026-12-28"), ["hoje"]);
+  assert.deepEqual(ids(8, "2026-12-28"), ["hoje", "sete-dias", "oito-dias"]);
+  assert.deepEqual(ids(7, "2028-01-01"), []);
+  assert.equal(JSON.stringify(fichas), antes);
 });
 
 test("estatisticas soma só vagas conhecidas", () => {

@@ -114,6 +114,20 @@ export function inscricoesAbertasEm(editais, referencia = new Date().toISOString
     e.inscricoes.inicio <= referencia && referencia <= e.inscricoes.fim);
 }
 
+/**
+ * Editais cujas inscrições terminam entre a data de referência (ISO; padrão:
+ * hoje) e `dias` depois dela, incluindo os dois extremos, do prazo mais
+ * próximo para o mais distante. Fichas sem data de fim não entram.
+ */
+export function inscricoesEncerrandoEm(editais, dias = 7, referencia = new Date().toISOString().slice(0, 10)) {
+  const limite = new Date(`${referencia}T00:00:00Z`);
+  limite.setUTCDate(limite.getUTCDate() + dias);
+  const ate = limite.toISOString().slice(0, 10);
+  return editais
+    .filter((e) => e.inscricoes?.fim && e.inscricoes.fim >= referencia && e.inscricoes.fim <= ate)
+    .sort((a, b) => a.inscricoes.fim.localeCompare(b.inscricoes.fim));
+}
+
 /** Contagens rápidas do dataset (para dashboards e o explorador). */
 export function estatisticas(editais) {
   const porStatus = {};
@@ -138,5 +152,5 @@ export function estatisticas(editais) {
 
 export default {
   normalizar, buscar, filtrar, porId, listarBancas, listarCargos,
-  proximasProvas, inscricoesAbertasEm, estatisticas,
+  proximasProvas, inscricoesAbertasEm, inscricoesEncerrandoEm, estatisticas,
 };

@@ -71,7 +71,8 @@ estatisticas(editais);                                   // contagens rápidas
 ```
 
 Funções: `normalizar`, `buscar`, `filtrar`, `porId`, `listarBancas`,
-`listarCargos`, `proximasProvas`, `inscricoesAbertasEm`, `estatisticas`
+`listarCargos`, `proximasProvas`, `inscricoesAbertasEm`,
+`inscricoesEncerrandoEm`, `estatisticas`
 (tipos em [`src/index.d.ts`](src/index.d.ts); exemplo rodável em
 [`examples/uso.mjs`](examples/uso.mjs)).
 
