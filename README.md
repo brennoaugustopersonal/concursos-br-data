@@ -1,6 +1,6 @@
 # concursos-br-data
 
-[![CI](https://github.com/OWNER/concursos-br-data/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/concursos-br-data/actions/workflows/ci.yml)
+[![CI](https://github.com/brennoaugustopersonal/concursos-br-data/actions/workflows/ci.yml/badge.svg)](https://github.com/brennoaugustopersonal/concursos-br-data/actions/workflows/ci.yml)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 ![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-blue)
 
