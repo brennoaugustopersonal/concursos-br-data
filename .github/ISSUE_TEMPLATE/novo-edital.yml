@@ -1,7 +1,7 @@
 name: Novo edital
 description: Sugerir um edital para entrar no dataset (exige fonte oficial)
 title: "[edital] ÓRGÃO — Cargo"
-labels: ["dados", "novo-edital"]
+labels: ["data"]
 body:
   - type: markdown
     attributes:

@@ -1,7 +1,7 @@
 name: Correção de ficha
 description: Corrigir dado errado, retificação ou fonte fora do ar
 title: "[correção] id-da-ficha — o que mudou"
-labels: ["dados", "correcao"]
+labels: ["data"]
 body:
   - type: input
     id: ficha

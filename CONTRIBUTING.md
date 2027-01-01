@@ -20,6 +20,59 @@ citada e validada.
 - Edição manual de `data/bancas.json`, `data/cargos.json`, `data/index.json`
   ou do fallback embutido em `index.html` (são gerados).
 
+## Seu primeiro PR
+
+1. **Escolha uma tarefa e faça o fork.** Veja as
+   [good first issues](docs/good-first-issues.md), confira se alguém já está
+   trabalhando nela e comente na issue qual parte você quer fazer. No GitHub,
+   clique em **Fork** no repositório original.
+2. **Clone seu fork.** Troque `SEU-USUARIO` pelo seu usuário no GitHub.
+
+   ```bash
+   git clone https://github.com/SEU-USUARIO/concursos-br-data.git
+   cd concursos-br-data
+   ```
+
+3. **Crie uma branch a partir de `main`.** Não trabalhe direto na `main`.
+
+   ```bash
+   git switch -c minha-primeira-contribuicao main
+   ```
+
+4. **Edite apenas o necessário para a tarefa.** Veja os exemplos abaixo.
+   Para alterações no explorador, rode `npm run serve` e acesse
+   <http://localhost:8000>. Não é preciso instalar dependências do projeto;
+   use Python 3 e Node.js 18+ com npm.
+5. **Valide e teste na raiz.** Se você editou `data/editais.json`,
+   rode `npm run build:derived` primeiro. Depois, rode:
+
+   ```bash
+   npm run validate
+   npm test
+   git status --short
+   ```
+
+6. **Envie a branch e abra o PR.** Use `git add` com os caminhos dos arquivos
+   que fazem parte da contribuição, depois:
+
+   ```bash
+   git commit -m "Descreve a contribuição"
+   git push -u origin minha-primeira-contribuicao
+   ```
+
+   Abra o PR da branch do seu fork para a `main` do repositório original.
+   Preencha o template com a issue relacionada, o que mudou e os resultados
+   dos checks. Se você alterou dados, inclua a fonte oficial. Aguarde a
+   revisão: o merge na `main` depende do aval do Brenno.
+
+## Exemplos de contribuição
+
+| Tipo | Exemplo | Tempo estimado |
+|---|---|---|
+| Documentação | Atualizar a tabela de ferramentas em `mcp/README.md` com um exemplo de resposta paginada. | 15–30 min |
+| Código, testes ou acessibilidade | Adicionar um teste para início de inscrição posterior ao fim em `tests/test_validate.py` ou realçar o foco do teclado nos filtros em `index.html`. | 30–60 min |
+| Dados | Corrigir o prazo de uma ficha em `data/editais.json` usando uma retificação oficial, com link e data de acesso. | 30–45 min |
+
 ## Adicionando ou corrigindo um edital
 
 1. Copie o formato de [`examples/edital.exemplo.json`](examples/edital.exemplo.json)
@@ -49,7 +102,8 @@ citada e validada.
 - Sem dependências novas sem discutir antes: o projeto roda com Python
   stdlib + Node ≥ 18 puros, de propósito.
 - Toda função nova da API/MCP precisa de teste em `tests/`.
-- Rode `npm test` antes de abrir o PR; o CI roda a mesma coisa.
+- Rode `npm test` antes de abrir o PR. Ele inclui a suíte JavaScript de
+  paginação do MCP, que o workflow atual não executa.
 
 ## Revisão
 

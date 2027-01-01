@@ -32,16 +32,21 @@ os campos desconhecidos ficam `null` com nota explicando — pedido de vagas ou
 criação de cargos **não** vira número de vagas aqui. Veja `notas` em
 [`data/editais.json`](data/editais.json).
 
-## Explorar no navegador
+## Como rodar localmente
 
-Abra [`index.html`](index.html) direto do disco ou sirva a pasta:
+Você precisa de Git, Python 3 (o CI usa 3.12) e Node.js 18+ com npm
+(o CI usa Node.js 20). Não precisa rodar `npm install` nem `pip install`.
 
 ```bash
-python3 -m http.server 8000   # depois: http://localhost:8000
+git clone https://github.com/brennoaugustopersonal/concursos-br-data.git
+cd concursos-br-data
+npm run serve
 ```
 
-Busca sem acento + filtros por status, UF e banca, sem build e sem
-dependências externas.
+Abra <http://localhost:8000> para usar o explorador. Também dá para abrir
+[`index.html`](index.html) direto do disco: nesse caso, se o navegador não
+carregar o JSON, a página usa a cópia embutida. Para ver a API JavaScript
+em ação, rode `node examples/uso.mjs` na raiz.
 
 ## Usar os dados
 
@@ -87,16 +92,34 @@ Expõe `buscar_editais`, `filtrar_editais`, `obter_edital`, `listar_bancas`,
 `estatisticas` via stdio/JSON-RPC. Configuração de cliente e limites do
 stub em [`mcp/README.md`](mcp/README.md).
 
-## Validar e testar
+## Como validar e testar
 
 ```bash
-python3 scripts/build-derived.py   # regenera bancas/cargos/index + fallback do explorador
-python3 scripts/validate.py        # schema + regras de coerência + derivados (stdlib, sem rede)
-python3 -m unittest discover -s tests -p 'test_*.py' -v
-node --test tests/api.test.mjs tests/mcp.test.mjs                 # API JS + servidor MCP
-# ou tudo de uma vez:
-npm test
+npm run build:derived  # só se mudou data/editais.json: regenera catálogos e cópia do explorador
+npm run validate       # valida fichas e derivados, sem acessar a rede
+npm test               # roda os testes Python e JavaScript
 ```
+
+Para rodar as suítes de testes separadamente:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+node --test tests/api.test.mjs tests/mcp.test.mjs tests/mcp-pagination.test.mjs
+```
+
+O validador não confirma se a página oficial está no ar ou se os dados
+batem com o edital: confira a fonte antes de propor alterações nas fichas.
+
+## Exemplos de contribuição
+
+| Tipo | Exemplo | Tempo estimado |
+|---|---|---|
+| Código/testes | Adicionar um teste que rejeita inscrições com início após o fim em `tests/test_validate.py`. | 30–60 min |
+| Documentação | Explicar os parâmetros e a resposta da paginação em `mcp/README.md`. | 30 min |
+| Dados | Corrigir o prazo de uma única ficha em `data/editais.json`, com link para a retificação oficial. | 30–45 min |
+
+Quer abrir seu primeiro PR? Escolha uma [tarefa de entrada](docs/good-first-issues.md)
+e siga o [passo a passo](CONTRIBUTING.md#seu-primeiro-pr).
 
 ## Regras de ouro dos dados
 
