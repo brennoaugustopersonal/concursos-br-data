@@ -39,8 +39,8 @@
     "build:derived": "python3 scripts/build-derived.py",
     "mcp": "node mcp/server.mjs",
     "serve": "python3 -m http.server 8000",
-    "test": "python3 -m unittest discover -s tests -p 'test_*.py' && node --test tests/api.test.mjs tests/mcp.test.mjs tests/mcp-pagination.test.mjs",
-    "test:js": "node --test tests/api.test.mjs tests/mcp.test.mjs tests/mcp-pagination.test.mjs",
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py' && node --test tests/api.test.mjs tests/mcp.test.mjs tests/mcp-pagination.test.mjs tests/explorer-csv.test.mjs",
+    "test:js": "node --test tests/api.test.mjs tests/mcp.test.mjs tests/mcp-pagination.test.mjs tests/explorer-csv.test.mjs",
     "test:py": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "validate": "python3 scripts/validate.py"
   },

@@ -46,6 +46,10 @@ python3 -m http.server 8000   # then: http://localhost:8000
 Accent-insensitive search plus status/UF/board filters, no build step and
 no external dependencies.
 
+Select **Exportar CSV** to download visible records in display order.
+The comma-separated `editais.csv` uses UTF-8 with a BOM and YYYY-MM-DD dates.
+Missing values are blank and zeros are preserved. Export also works offline.
+
 ## Use the data
 
 | File | What it is |
