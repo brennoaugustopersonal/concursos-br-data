@@ -1,9 +1,17 @@
 # Good first issues
 
-Tarefas pequenas e bem delimitadas para quem está chegando. Cada uma deve
-virar uma issue própria no GitHub (use os templates em
-`.github/ISSUE_TEMPLATE/`) e um PR pequeno. Regra que vale para todas:
-**só fonte oficial, incerto = `null` + nota, rode `npm test`**.
+Tarefas pequenas para quem está chegando. Consulte as
+[issues abertas com a etiqueta `good first issue`](https://github.com/brennoaugustopersonal/concursos-br-data/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+e confira os comentários e PRs relacionados antes de pegar uma tarefa.
+Por exemplo, a [exportação CSV (#9)](https://github.com/brennoaugustopersonal/concursos-br-data/issues/9)
+já tem o [PR #19](https://github.com/brennoaugustopersonal/concursos-br-data/pull/19)
+em revisão.
+
+Se a ideia abaixo ainda não tiver issue, abra uma usando os templates e
+descreva o recorte antes de começar. Siga o
+[passo a passo do primeiro PR](../CONTRIBUTING.md#seu-primeiro-pr).
+Rode `npm run validate` e `npm test`; se mexer em dados, cite a **fonte
+oficial** e use **`null` + nota** para o que não for possível confirmar.
 
 ## Dados (só JSON + fonte oficial)
 
@@ -29,25 +37,23 @@ virar uma issue própria no GitHub (use os templates em
    data da prova, salário ou vagas, tratando `null` como “por último”.
 8. **Botão “copiar JSON da ficha”** em cada card do explorador, usando
    `navigator.clipboard` com fallback silencioso.
-9. **Exportar CSV** dos resultados filtrados no explorador (download via
-   `Blob`, sem dependências), escapando aspas e quebras de linha.
-10. **Função `inscricoesEncerrandoEm(editais, dias, referencia)`** na API:
-    editais cujo fim de inscrição cai na janela, com testes.
+9. **Realçar o foco do teclado nos filtros** (`index.html`): usar
+   `:focus-visible` e conferir com Tab o foco da busca, dos seletores e
+   da caixa de seleção.
 
 ## MCP / validador / testes
 
-11. **Tool MCP `filtrar_editais` com paginação** (`limite`/`deslocamento`)
-    no stub, documentada em `mcp/README.md` e coberta em `tests/mcp.test.mjs`.
-12. **Aviso (não erro) no validador** para ficha com `atualizado_em` há mais
-    de 90 dias, para sinalizar fonte possivelmente vencida.
-13. **Teste de que o fallback do `index.html` confere com
+10. **Documentar a paginação já implementada** em `mcp/README.md`: listar
+    `limit` e `offset` e mostrar a resposta com `editais`, `total`,
+    `limit` e `offset`.
+11. **Testar a ordem das datas de inscrição** em `tests/test_validate.py`:
+    cobrir a regra que rejeita início posterior ao fim e aceita datas iguais.
+12. **Teste de que o fallback do `index.html` confere com
     `data/editais.json`** (parse do bloco `FALLBACK-DATA`), falhando se
     alguém esquecer de rodar `scripts/build-derived.py`.
-14. **Exemplo em Python** (`examples/uso.py`) consumindo o dataset com
-    stdlib, espelhando `examples/uso.mjs`.
 
 ## Docs
 
-15. **FAQ curto** (`docs/faq.md`): por que `null` e não `0`, por que blog de
+13. **FAQ curto** (`docs/faq.md`): por que `null` e não `0`, por que blog de
     curso não é fonte, como citar o dataset, o que fazer se a fonte sair
     do ar.

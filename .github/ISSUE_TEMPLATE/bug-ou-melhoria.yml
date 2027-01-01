@@ -1,7 +1,6 @@
 name: Bug ou melhoria (código/docs)
 description: Problema ou ideia para API JS, MCP, explorador, validador ou docs
 title: "[código] resumo curto"
-labels: ["codigo"]
 body:
   - type: dropdown
     id: area
