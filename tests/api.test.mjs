@@ -33,6 +33,25 @@ test("buscar casa todos os termos, sem acento", () => {
   assert.equal(buscar(editais, "termo-que-nao-existe").length, 0);
 });
 
+test("buscar normaliza caixa, acentos e espaços entre termos", () => {
+  const fichas = [
+    { id: "a", orgao: "Polícia Federal", cargo: "Agente" },
+    { id: "b", orgao: "Polícia Civil", cargo: "Agente" },
+  ];
+  assert.deepEqual(buscar(fichas, "  FEDERAL   POLICIA  ").map((e) => e.id), ["a"]);
+  assert.deepEqual(buscar(fichas, "inexistente"), []);
+});
+
+test("filtrar combina uf, status e banca sem distinguir caixa e acentos", () => {
+  const fichas = [
+    { id: "a", uf: "SP", status: "aberto", banca: "Fundação Alfa" },
+    { id: "b", uf: "SP", status: "fechado", banca: "Fundação Alfa" },
+    { id: "c", uf: "RJ", status: "aberto", banca: null },
+  ];
+  assert.deepEqual(filtrar(fichas, { uf: "sp", status: "ABERTO", banca: "fundacao" })
+    .map((e) => e.id), ["a"]);
+});
+
 test("filtrar por uf/status/esfera", () => {
   assert.deepEqual(filtrar(editais, { uf: "ma" }).map((e) => e.orgao_sigla), ["GMI"]);
   assert.equal(filtrar(editais, { status: "sem_edital" }).length, 2);
