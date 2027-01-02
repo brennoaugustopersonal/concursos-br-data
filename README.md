@@ -48,6 +48,11 @@ Abra <http://localhost:8000> para usar o explorador. Também dá para abrir
 carregar o JSON, a página usa a cópia embutida. Para ver a API JavaScript
 em ação, rode `node examples/uso.mjs` na raiz.
 
+Clique em **Exportar CSV** para baixar os editais visíveis, na ordem da tela.
+O arquivo `editais.csv` usa UTF-8 com BOM e vírgulas como separadores. Datas
+seguem o formato AAAA-MM-DD, valores ausentes ficam em branco e zeros são
+preservados. A exportação também funciona offline.
+
 ## Usar os dados
 
 | Arquivo | O que é |

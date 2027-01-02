@@ -14,8 +14,9 @@
   .sub { opacity: .8; margin-top: 0; }
   .controles { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
   .controles input[type="search"] { flex: 1 1 240px; }
-  input, select { padding: .5rem; border: 1px solid var(--borda);
+  input, select, button { padding: .5rem; border: 1px solid var(--borda);
                   border-radius: .5rem; font: inherit; background: transparent; color: inherit; }
+  button:disabled { opacity: .5; }
   .alternador { display: flex; align-items: center; gap: .5rem; }
   .grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   .card { border: 1px solid var(--borda); border-radius: .75rem; padding: 1rem; }
@@ -51,6 +52,7 @@
   </select>
   <label class="alternador"><input type="checkbox" id="filtro-encerrando">
     Inscrições encerrando em 7 dias</label>
+  <button type="button" id="exportar-csv" disabled>Exportar CSV</button>
 </div>
 
 <main id="resultados" class="grade"></main>
@@ -77,6 +79,7 @@ const esc = (t) => String(t ?? "").replace(/[&<>"']/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 let editais = FALLBACK_EDITAIS;
+let editaisFiltrados = [];
 
 function preencherFiltro(id, valores) {
   const sel = document.getElementById(id);
@@ -123,6 +126,37 @@ function dataLocal(dias) {
     .map((n) => String(n).padStart(2, "0")).join("-");
 }
 
+const colunasCSV = [
+  "id", "orgao", "orgao_sigla", "cargo", "banca", "edital_numero", "status",
+  "municipio", "uf", "vagas_imediatas", "vagas_cadastro_reserva", "salario_brl",
+  "taxa_inscricao_brl", "inscricoes_inicio", "inscricoes_fim", "data_prova",
+  "link_oficial", "notas", "atualizado_em"
+];
+
+function campoCSV(valor) {
+  const texto = String(valor ?? "");
+  return /[,"\r\n]/.test(texto) ? '"' + texto.replaceAll('"', '""') + '"' : texto;
+}
+
+function exportarCSV(filtrados) {
+  if (!filtrados.length) return;
+  const linhas = [colunasCSV.join(","), ...filtrados.map((e) => {
+    const registro = { ...e, inscricoes_inicio: e.inscricoes?.inicio,
+      inscricoes_fim: e.inscricoes?.fim };
+    return colunasCSV.map((coluna) => campoCSV(registro[coluna])).join(",");
+  })];
+  const arquivo = new Blob(["\uFEFF", linhas.join("\r\n"), "\r\n"],
+    { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(arquivo);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "editais.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderizar() {
   const termo = normalizar(document.getElementById("busca").value);
   const status = document.getElementById("filtro-status").value;
@@ -141,6 +175,8 @@ function renderizar() {
       e.municipio, e.uf, e.status, e.notas].filter(Boolean).join(" "));
     return termo.split(/\s+/).every((t) => texto.includes(t));
   });
+  editaisFiltrados = filtrados;
+  document.getElementById("exportar-csv").disabled = filtrados.length === 0;
   document.getElementById("resultados").innerHTML = filtrados.map(card).join("");
   document.getElementById("vazio").hidden = filtrados.length > 0;
   const atualizado = editais.reduce(
@@ -160,6 +196,8 @@ async function iniciar() {
   for (const id of ["busca", "filtro-status", "filtro-uf", "filtro-banca", "filtro-encerrando"]) {
     document.getElementById(id).addEventListener("input", renderizar);
   }
+  document.getElementById("exportar-csv").addEventListener("click",
+    () => exportarCSV(editaisFiltrados));
   renderizar();
 }
 iniciar();
